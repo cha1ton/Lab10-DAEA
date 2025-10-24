@@ -1,0 +1,39 @@
+@model IEnumerable<Lab10.Models.Enrollment>
+
+@{
+    ViewBag.Title = "Inscripciones eliminadas";
+}
+
+<h2>Inscripciones eliminadas</h2>
+
+<p>
+    @Html.ActionLink("Volver a la lista", "Index", null, new { @class = "btn btn-secondary" })
+</p>
+
+<table class="table table-striped table-bordered">
+    <thead class="thead-dark">
+        <tr>
+            <th>@Html.DisplayNameFor(model => model.Course.Title)</th>
+            <th>@Html.DisplayNameFor(model => model.Student.LastName)</th>
+            <th>@Html.DisplayNameFor(model => model.Grade)</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+    <tr>
+        <td>@Html.DisplayFor(modelItem => item.Course.Title)</td>
+        <td>@Html.DisplayFor(modelItem => item.Student.LastName)</td>
+        <td>@Html.DisplayFor(modelItem => item.Grade)</td>
+        <td>
+            @using (Html.BeginForm("Restore", "Enrollments", FormMethod.Post, new { @class = "d-inline" }))
+            {
+                @Html.AntiForgeryToken()
+                @Html.Hidden("id", item.EnrollmentID)
+                <button type="submit" class="btn btn-success btn-sm">Restaurar</button>
+            }
+        </td>
+    </tr>
+}
+    </tbody>
+</table>

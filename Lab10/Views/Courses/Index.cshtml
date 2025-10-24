@@ -1,0 +1,42 @@
+@model IEnumerable<Lab10.Models.Course>
+
+@{
+    ViewBag.Title = "Cursos";
+}
+
+<h2>Cursos</h2>
+
+<div class="mb-3">
+    @Html.ActionLink("Crear nuevo", "Create", null, new { @class = "btn btn-primary" })
+    @Html.ActionLink("Ver eliminados", "Deleted", null, new { @class = "btn btn-outline-secondary ml-2" })
+</div>
+
+<table class="table table-striped table-bordered">
+    <thead class="thead-dark">
+        <tr>
+            <th>@Html.DisplayNameFor(model => model.Title)</th>
+            <th>@Html.DisplayNameFor(model => model.Credits)</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+    <tr>
+        <td>@Html.DisplayFor(modelItem => item.Title)</td>
+        <td>@Html.DisplayFor(modelItem => item.Credits)</td>
+        <td>
+            @Html.ActionLink("Editar", "Edit", new { id = item.CourseID }, new { @class = "btn btn-sm btn-warning" })
+            @Html.Raw(" ")
+            @Html.ActionLink("Detalles", "Details", new { id = item.CourseID }, new { @class = "btn btn-sm btn-info" })
+            @Html.Raw(" ")
+            @using (Html.BeginForm("Delete", "Courses", FormMethod.Post, new { @class = "d-inline" }))
+            {
+                @Html.AntiForgeryToken()
+                @Html.Hidden("id", item.CourseID)
+                <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('¿Estás seguro de eliminar?');">Eliminar</button>
+            }
+        </td>
+    </tr>
+}
+    </tbody>
+</table>
